@@ -19,18 +19,19 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Unzip project
         run: unzip *.zip -d extracted_app
 
       - name: Build Debug APK
         run: |
           cd extracted_app
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          gradle assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: fast-purse-debug-apk
           path: extracted_app/app/build/outputs/apk/debug/app-debug.apk
-          
